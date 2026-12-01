@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduSex Villa Victoria: plataforma juvenil de información, prevención y apoyo sobre salud sexual y embarazo adolescente.">
+  <title>EduSex Villa Victoria | Aprende, decide y cuídate</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+    :root{--ink:#24304a;--muted:#78849a;--line:#e7eaf2;--pink:#ed5b9b;--pink-light:#fff0f6;--blue:#3698e8;--blue-light:#eef7ff;--purple:#8b68e8;--purple-light:#f3efff;--mint:#43bfa2;--mint-light:#eafaf5;--shadow:0 10px 30px rgba(38,53,91,.07)}
+    *{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,textarea{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh;display:flex}.sidebar{width:246px;background:#fff;border-right:1px solid var(--line);padding:22px 14px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);padding:4px 10px 26px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#f66da7,#8b6de9);color:#fff;font-size:27px;box-shadow:0 6px 15px #ed5b9b33}.brand strong{font-family:Nunito,sans-serif;font-size:21px;display:block;letter-spacing:-.5px}.brand small{display:block;font-size:10px;color:var(--muted);margin-top:1px}.nav-label,.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#929bb0}.nav-label{padding:0 12px 10px}.nav-list{display:grid;gap:4px}.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#66728a;padding:11px 12px;border-radius:11px;text-align:left;font-size:12px;font-weight:600;transition:.2s}.nav-item>span{font-size:19px;width:20px;text-align:center;color:#8390a6}.nav-item:hover{background:#f6f7fc;color:var(--ink)}.nav-item.active{background:linear-gradient(100deg,#e84e97,#f47db2);color:white;box-shadow:0 7px 16px #ed5b9b28}.nav-item.active>span{color:white}.nav-item i{margin-left:auto;font-size:10px;font-style:normal;background:#ff7897;color:white;padding:2px 6px;border-radius:8px}.sidebar-bottom{margin-top:auto;padding-top:18px}.privacy-note{font-size:10px;color:#8a94a8;background:#f8f5ff;border-radius:10px;padding:12px;margin:0 3px 12px;line-height:1.5}.admin-nav{border-top:1px solid var(--line);border-radius:0;padding-top:17px}.main-area{min-width:0;flex:1;padding:0 30px;display:flex;flex-direction:column}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.crumb{color:#8b95a9;font-size:11px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint)}.top-actions{display:flex;align-items:center;gap:16px}.icon-button{position:relative;border:0;background:white;color:#68758b;font-size:22px}.tiny-badge{position:absolute;right:-5px;top:-4px;background:var(--pink);color:white;font-size:9px;padding:2px 5px;border-radius:20px}.user-chip{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:30px;padding:5px 10px 5px 5px;color:#526078;font-size:11px}.avatar-mini{width:29px;height:29px;display:inline-grid;place-items:center;border-radius:50%;background:#e6e0ff;color:#7553cf;font-weight:800;flex-shrink:0}.mobile-menu{display:none;border:0;background:white;font-size:23px;color:var(--ink)}.page{display:none;padding:26px 0 34px;animation:appear .25s ease}.page.active{display:block}@keyframes appear{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Nunito,sans-serif}h1{font-size:28px;letter-spacing:-.7px;margin:7px 0 8px}h2{font-size:18px;letter-spacing:-.25px}p{line-height:1.65}.muted,.page-heading p{color:var(--muted)}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.page-heading h1{margin-bottom:5px}.page-heading p{margin:0;font-size:12px}.progress-pill{background:#f0eaff;color:#7d60cc;border-radius:20px;padding:9px 13px;font-size:10px;font-weight:700;white-space:nowrap}.welcome-banner{min-height:224px;background:linear-gradient(110deg,#fff0f7 0%,#f0f4ff 72%,#e8f8f7 100%);border:1px solid #f5dfea;border-radius:22px;padding:29px 34px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}.welcome-copy{max-width:540px;position:relative;z-index:1}.welcome-copy h1{font-size:32px}.welcome-copy p{max-width:490px;color:#737e94;font-size:13px;line-height:1.7}.wave{color:var(--pink)}.btn{border:0;border-radius:10px;padding:11px 16px;font-size:11px;font-weight:700;display:inline-flex;gap:10px;align-items:center;justify-content:center;transition:.2s}.btn-primary{background:linear-gradient(100deg,#ed5599,#9a6bea);color:#fff;box-shadow:0 6px 14px #bd68c326}.btn-primary:hover{filter:brightness(1.04);transform:translateY(-1px)}.btn-outline{border:1px solid #ded9f5;color:#7b61c8;background:white}.welcome-art{height:170px;width:250px;position:relative;flex-shrink:0}.sun{position:absolute;right:30px;top:0;font-size:36px;color:#f2bc61}.art-circle{position:absolute;right:25px;top:22px;width:125px;height:125px;background:linear-gradient(135deg,#d7f5f0,#c7e8ff);border-radius:50%;display:grid;place-items:center;color:#46bba8;font-size:62px;transform:rotate(-12deg)}.art-card{position:absolute;right:0;bottom:0;background:white;padding:15px 18px;border-radius:13px;box-shadow:var(--shadow);font-size:13px;font-weight:800;color:#7159be;transform:rotate(3deg)}.art-card small{font-size:8px;color:#8a94a8;font-weight:600}.section-heading{display:flex;align-items:end;justify-content:space-between;margin:27px 0 15px}.section-heading h2{font-size:19px;margin:4px 0 0}.section-heading>.muted{font-size:10px}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.feature-card{border:1px solid transparent;border-radius:16px;text-align:left;padding:18px 17px;min-height:190px;display:flex;align-items:flex-start;flex-direction:column;transition:.2s}.feature-card:hover,.quick-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.feature-card.pink{background:#fff0f6;border-color:#ffe0ed}.feature-card.blue{background:#edf7ff;border-color:#d8edff}.feature-card.purple{background:#f4efff;border-color:#e6ddff}.feature-card.mint{background:#eafaf5;border-color:#d5f3e9}.feature-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#fff;font-size:20px;margin-bottom:14px;color:var(--pink)}.feature-card strong{font-size:12px;line-height:1.4}.feature-card p{font-size:10px;color:#7e899d;line-height:1.6;margin:7px 0 10px}.card-link{font-size:10px;font-weight:800;color:#7a64c7;margin-top:auto}.section-gap{margin-top:30px}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-card{border:1px solid var(--line);border-radius:13px;background:white;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;transition:.2s}.quick-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px}.lavender{background:#f0eaff;color:#8b68e8}.rose{background:#ffedf5;color:#e75d9a}.teal{background:#e4f9f4;color:#36ac91}.bluebg{background:#e9f4ff;color:#368fe1}.quick-card span:nth-child(2){display:grid;gap:4px;flex:1}.quick-card strong{font-size:11px}.quick-card small{font-size:10px;color:var(--muted)}.quick-card>b{color:#a3aabd;font-size:19px}.notice-strip{display:flex;gap:12px;background:#fff9e9;border:1px solid #f7edca;border-radius:13px;padding:14px 16px;margin-top:20px;color:#8a7437}.notice-strip>span{font-size:19px}.notice-strip strong{font-size:11px}.notice-strip p{font-size:10px;margin:3px 0 0;line-height:1.6;color:#92845f}.content-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:17px}.module-list{display:grid;align-content:start;gap:9px}.module{display:flex;align-items:center;gap:10px;padding:14px 12px;background:white;border:1px solid var(--line);border-radius:13px;text-align:left;color:var(--ink)}.module.active{border-color:#e8c9f7;box-shadow:0 5px 16px #b68be614;background:#fffaff}.module-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;font-size:17px}.pinkbg{background:#ffedf5;color:#e75999}.mintbg{background:#e6f9f2;color:#31ad8d}.purplebg{background:#f0eaff;color:#8964dc}.module>span:nth-child(2){display:grid;gap:5px;flex:1}.module strong{font-size:10px}.module small{font-size:9px;color:var(--muted)}.module>b{font-size:20px;color:#9da6b8}.lesson-card,.content-panel,.calendar-card,.events-card,.profile-card,.profile-stats,.resource-card,.campaign-card,.developer-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #24304a05}.lesson-card{padding:25px}.lesson-tag,.resource-type,.campaign-tag,.role-tag{font-size:9px;letter-spacing:.7px;font-weight:800;color:#8b68e8}.lesson-card h2{font-size:24px;margin:9px 0 12px}.lesson-card p,.lesson-card li{font-size:12px;color:#6f7b90;line-height:1.8}.lesson-card h3{font-size:14px;margin-top:22px}.lesson-card ul{padding-left:20px}.info-callout{background:#eef8ff;border-left:3px solid var(--blue);padding:13px 15px;border-radius:8px;margin:18px 0}.info-callout strong{font-size:11px}.info-callout p{margin:4px 0 0;font-size:11px}.lesson-footer{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;color:#8d72ce}.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.content-panel{padding:23px}.content-panel h2{font-size:17px;margin:10px 0}.content-panel p,.content-panel li{font-size:12px;color:#738096;line-height:1.8}.content-panel ul{padding-left:18px}.wide{grid-column:1/-1}.big-emoji{font-size:28px}.family-hero{border-radius:18px;padding:28px;background:linear-gradient(110deg,#f4efff,#fff0f6);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.family-hero>div:first-child{max-width:600px}.family-hero h2{font-size:24px;line-height:1.3;margin:10px 0}.family-hero p{font-size:12px;color:#77839a;margin:0}.family-heart{font-size:70px;color:#e96aa7;margin:0 30px}.add-form{display:flex;gap:10px;margin-bottom:17px}.add-form input,.stack-form input,.chat-form input,.forum-compose textarea{min-width:0;border:1px solid #e3e7f0;background:white;border-radius:10px;padding:12px;color:var(--ink);outline:none}.add-form input:focus,.stack-form input:focus,.chat-form input:focus,.forum-compose textarea:focus{border-color:#bca8f3;box-shadow:0 0 0 3px #f1edff}.add-form input:first-child{flex:1}.reminder-list{display:grid;gap:10px}.reminder-row{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.reminder-symbol{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px}.reminder-row>div{display:grid;gap:5px;flex:1}.reminder-row strong{font-size:12px}.reminder-row small,.reminder-date{font-size:10px;color:var(--muted)}.round-check{border:1px solid #d8ddec;border-radius:50%;background:#fff;width:29px;height:29px;color:#7e69d4;font-size:18px}.reminder-row.done{opacity:.65}.reminder-row.done strong{text-decoration:line-through}.calendar-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:16px}.calendar-card,.events-card{padding:22px}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.calendar-head h2{margin:0;font-size:17px}.calendar-head button{border:1px solid var(--line);background:white;border-radius:8px;width:31px;height:31px;font-size:21px;color:#7b65c8}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-day-name{text-align:center;color:#8a95aa;font-size:10px;padding:7px 0;font-weight:700}.calendar-day{border:0;border-radius:9px;background:#f8f9fc;min-height:38px;color:#56627a;font-size:11px;position:relative}.calendar-day:hover{background:#f0eaff}.calendar-day.today{background:#8c6ae5;color:#fff}.calendar-day.has-event:after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:#ed5b9b;bottom:5px;left:calc(50% - 2px)}.calendar-day.today.has-event:after{background:#fff}.calendar-day.empty{background:transparent}.events-card h2{margin-bottom:18px}.stack-form{display:grid;gap:13px}.stack-form label{display:grid;gap:7px;font-size:11px;color:#69758b;font-weight:700}.stack-form input{width:100%;font-size:12px}.events-card h3{font-size:13px;margin:23px 0 12px}.event-list{display:grid;gap:8px}.event-item{border-left:3px solid #9c7ce9;background:#f8f5ff;border-radius:7px;padding:9px 10px}.event-item strong{font-size:10px;display:block}.event-item small{font-size:9px;color:var(--muted)}.location-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}.service-list{display:grid;gap:10px;align-content:start}.service-card{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.pin{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:18px}.greenpin{background:#e7f8ef;color:#26a36f}.redpin{background:#fff0f0;color:#e45d65}.bluepin{background:#eaf5ff;color:#368fe1}.service-card strong{font-size:12px}.service-card p{font-size:10px;color:#8a94a8;margin:4px 0}.service-card small{display:block;font-size:9px;color:#8a94a8;margin:5px 0}.service-card a,.resource-card a{color:#7d62cf;font-size:10px;font-weight:700;text-decoration:none}.map-panel{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;min-height:450px}.map-top{display:flex;justify-content:space-between;gap:10px;padding:8px 5px 13px;font-size:11px}.map-top span{font-size:10px;color:var(--muted)}.map-panel iframe{width:100%;height:365px;border:0;border-radius:10px;background:#edf4f2}.map-link{display:block;text-align:center;padding:12px;font-size:10px;color:#7b61c8;text-decoration:none}.notification-list{display:grid;gap:12px}.notification{display:flex;align-items:center;gap:14px;padding:17px;background:white;border:1px solid var(--line);border-radius:14px}.notif-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0}.notification>div{flex:1}.notification strong{font-size:12px}.notification p{font-size:11px;color:#77839a;margin:5px 0}.notification small{font-size:9px;color:#a0a8b7}.notification.unread{border-left:3px solid #e96aa7}.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}.online-pill{font-size:10px;color:#31a889;display:flex;align-items:center;gap:7px}.online-pill span{width:7px;height:7px;background:#40c4a5;border-radius:50%}.chat-window{max-width:850px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.chat-header{padding:15px 19px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:#fcfbff}.bot-avatar{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#b6f0e3,#dcd1ff);display:grid;place-items:center;color:#6c59c2;font-size:24px}.bot-avatar.small{width:28px;height:28px;border-radius:10px;font-size:17px;flex-shrink:0}.chat-header>div{display:grid;gap:4px;flex:1}.chat-header strong{font-size:12px}.chat-header small{font-size:10px;color:#31a889}.text-button{border:0;background:transparent;color:#8b68e8;font-size:10px}.chat-messages{min-height:280px;max-height:420px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px}.chat-message{display:flex;gap:9px;max-width:86%;align-items:flex-start}.chat-message p{padding:12px 14px;margin:0;background:#f1f4fa;border-radius:4px 13px 13px 13px;font-size:11px;line-height:1.7;color:#5c6981}.chat-message.user{align-self:flex-end;flex-direction:row-reverse}.chat-message.user p{background:#8c6be6;color:white;border-radius:13px 4px 13px 13px}.suggestions{display:flex;gap:7px;flex-wrap:wrap;padding-left:37px}.suggestions button{border:1px solid #e5defb;border-radius:20px;background:#fff;color:#7c61cc;font-size:10px;padding:8px 11px}.chat-form{display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--line)}.chat-form input{flex:1;font-size:11px}.chat-form button{width:43px;border:0;border-radius:12px;background:#8b68e8;color:white;font-size:18px}.chat-disclaimer{font-size:9px;color:#9aa3b4;text-align:center;margin:0;padding:0 14px 14px}.resource-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.resource-card{padding:15px}.resource-art{height:110px;border-radius:12px;display:grid;place-items:center;font-size:42px;margin-bottom:15px}.resource-card h2{font-size:15px;margin:9px 0}.resource-card p{font-size:10px;color:#7d899e;line-height:1.7;min-height:55px}.resource-card a,.link-button{font-size:10px}.link-button{border:0;background:transparent;color:#7d62cf;font-weight:700;padding:0}.campaign-intro{display:flex;gap:15px;align-items:center;padding:18px 22px;border-radius:15px;background:linear-gradient(110deg,#fff0f6,#f0f1ff);margin-bottom:18px}.campaign-intro>span{font-size:32px}.campaign-intro h2{margin:0 0 5px}.campaign-intro p{font-size:11px;color:#7b879b;margin:0}.campaign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.campaign-card{overflow:hidden}.upload-placeholder{height:190px;background:repeating-linear-gradient(135deg,#f7f3ff,#f7f3ff 12px,#f0ebff 12px,#f0ebff 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8a6cda;gap:7px;text-align:center;padding:15px}.upload-placeholder span{width:40px;height:40px;border:1px dashed #a38ae7;border-radius:50%;display:grid;place-items:center;font-size:25px;background:#fff9}.upload-placeholder strong{font-size:11px}.upload-placeholder small{font-size:9px;color:#9b91b8}.campaign-caption{padding:17px}.campaign-tag{color:#df6099}.campaign-caption h2{font-size:15px;margin:8px 0}.campaign-caption p{font-size:10px;color:#7d899e;line-height:1.7;margin:0}.forum-compose{display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:17px}.forum-compose textarea{flex:1;resize:vertical;min-height:75px;font-size:11px}.forum-feed{display:grid;gap:12px}.forum-post{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.post-head{display:flex;align-items:center;gap:10px}.post-head>div{display:grid;gap:4px;flex:1}.post-head strong{font-size:11px}.post-head small{font-size:9px;color:var(--muted)}.post-tag{font-size:9px;background:#f0eaff;color:#8263d5;border-radius:20px;padding:5px 8px}.forum-post>p{font-size:11px;line-height:1.8;color:#6e7b91;margin:15px 0}.post-actions{font-size:12px;color:#df6099}.post-actions span{font-size:10px;color:#8b95a8;margin-left:5px}.portfolio-upload{background:white;border:1px dashed #c9b9f2;border-radius:17px;padding:32px 20px;text-align:center}.upload-cloud{display:grid;place-items:center;width:55px;height:55px;background:#f0eaff;color:#8964dc;border-radius:17px;font-size:28px;margin:0 auto 13px}.portfolio-upload h2{margin-bottom:7px}.portfolio-upload p{font-size:11px;color:var(--muted)}.portfolio-upload>small{display:block;color:#9aa3b3;font-size:9px;margin-top:13px}.file-label{position:relative;overflow:hidden}.subheading{font-size:15px;margin:25px 0 12px}.file-list{display:grid;gap:8px}.file-item{display:flex;gap:11px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:11px}.file-type{background:#fff0f5;color:#df6099;padding:9px;border-radius:8px}.file-item strong{font-size:11px}.file-item small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.developers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.developer-card{overflow:hidden}.developer-photo{height:165px;background:linear-gradient(135deg,#fceaf3,#e9e5ff);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8c6be0;gap:6px}.developer-photo span{width:47px;height:47px;display:grid;place-items:center;border:1px dashed #b6a3e8;border-radius:50%;font-size:28px;background:#ffffff70}.developer-photo small{font-size:10px}.developer-info{padding:17px}.developer-info h2{font-size:15px;margin:8px 0}.developer-info p{font-size:10px;color:#7e899e;line-height:1.7;margin:0}.role-tag{background:#f3edff;padding:5px 7px;border-radius:5px}.profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.7fr);gap:17px}.profile-card{overflow:hidden}.profile-cover{height:120px;background:linear-gradient(110deg,#f8cfe2,#d9d5ff,#c9f2e8)}.profile-main{padding:0 24px 25px;position:relative}.profile-avatar{width:76px;height:76px;border-radius:23px;border:5px solid white;background:linear-gradient(135deg,#a57ce8,#ed78b1);color:white;display:grid;place-items:center;font-size:29px;font-weight:800;margin-top:-38px}.profile-main h2{margin:12px 0 4px}.profile-main>.muted{font-size:10px;margin-bottom:10px}.student-pill{display:inline-block;background:#e8faf3;color:#31a587;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:700}.profile-form{margin-top:22px}.profile-stats{padding:24px}.profile-stats h2{margin-bottom:23px}.stat-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin:18px 0 9px}.stat-row strong{font-size:10px;color:#8b68e8}.stat-bar{height:7px;background:#f0ecf8;border-radius:20px;overflow:hidden}.stat-bar span{height:100%;width:0;background:linear-gradient(90deg,#ed5b9b,#8b68e8);display:block;transition:.3s}.profile-tip{margin-top:26px;background:#f6f1ff;color:#8068c3;border-radius:10px;padding:13px;font-size:10px;line-height:1.7}.admin-login{max-width:440px;margin:20px auto;background:white;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}.admin-symbol{width:54px;height:54px;display:grid;place-items:center;background:#f0eaff;color:#8b68e8;border-radius:16px;font-size:25px;margin-bottom:17px}.admin-login h2{margin-bottom:7px}.admin-login>p{font-size:11px;color:var(--muted)}.demo-hint{background:#f7f5ff;padding:10px;border-radius:8px;margin-top:15px}.small-muted{font-size:9px!important;line-height:1.6}.admin-dashboard{display:grid;gap:17px}.admin-success{display:flex;align-items:center;gap:13px;padding:19px;background:#eafaf5;border:1px solid #d3f3e8;border-radius:14px}.admin-success>span{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#3fbd9c;color:white}.admin-success>div{flex:1}.admin-success h2{margin:0 0 4px}.admin-success p{font-size:10px;color:#6c958a;margin:0}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.admin-stats>div{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;display:grid;gap:6px}.admin-stats span{font-size:25px;font-weight:800;color:#8b68e8}.admin-stats small{font-size:10px;color:var(--muted)}.admin-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.admin-tools article{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.admin-tools h3{font-size:14px}.admin-tools p{font-size:10px;color:var(--muted);line-height:1.7}.footer{border-top:1px solid var(--line);padding:18px 0 22px;display:flex;justify-content:space-between;gap:10px;color:#9aa3b4;font-size:9px}.footer span:first-child{color:#8669cd;font-weight:800}.toast{position:fixed;right:24px;bottom:22px;background:#29334c;color:#fff;border-radius:11px;padding:13px 18px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 30px)}.toast.show{opacity:1;transform:translateY(0)}[hidden]{display:none!important}
+    @media(max-width:1200px){.sidebar{width:220px}.main-area{padding:0 22px}.feature-grid,.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.developers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-art{width:190px}.art-circle{right:5px}.art-card{right:0}}
+    @media(max-width:850px){.sidebar{position:fixed;z-index:40;top:0;bottom:0;left:-260px;width:246px;transition:left .25s;box-shadow:var(--shadow);overflow-y:auto}.sidebar.open{left:0}.mobile-menu{display:block}.main-area{padding:0 17px}.topbar{height:64px}.crumb{display:none}.welcome-banner{padding:25px}.welcome-art{display:none}.content-layout,.calendar-layout,.location-layout,.profile-layout{grid-template-columns:1fr}.module-list{grid-template-columns:repeat(2,minmax(0,1fr))}.map-panel{min-height:400px}.map-panel iframe{height:330px}.admin-tools{grid-template-columns:1fr}.page-heading{align-items:flex-start;flex-direction:column}.footer{flex-wrap:wrap}.support-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+    @media(max-width:560px){.main-area{padding:0 12px}.page{padding-top:20px}.welcome-banner{padding:22px 18px}.welcome-copy h1{font-size:26px}.welcome-copy p{font-size:12px}.feature-grid,.quick-grid,.resource-grid,.campaign-grid,.developers-grid,.admin-stats{grid-template-columns:1fr}.feature-card{min-height:150px}.quick-card{padding:11px}.section-heading>.muted{display:none}.module-list{grid-template-columns:1fr}.lesson-card{padding:18px}.lesson-footer{align-items:flex-start;flex-direction:column}.add-form{flex-wrap:wrap}.add-form input:first-child{flex-basis:100%}.add-form input:nth-child(2){flex:1}.calendar-card,.events-card{padding:15px}.calendar-day{min-height:34px}.calendar-grid{gap:3px}.calendar-day-name{font-size:9px}.calendar-day{font-size:10px}.family-heart{display:none}.family-hero{padding:21px}.top-actions{gap:8px}.user-chip{font-size:10px}.notification{padding:13px}.forum-compose{flex-wrap:wrap}.forum-compose textarea{flex-basis:calc(100% - 45px)}.forum-compose .btn{margin-left:auto}.admin-login{padding:22px 18px}.footer{line-height:1.5}.footer span{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="inicio">
+        <span class="brand-mark">✿</span>
+        <span><strong>EduSex</strong><small>CECyTEM Villa Victoria</small></span>
+      </a>
+      <div class="nav-label">MENÚ PRINCIPAL</div>
+      <nav class="nav-list" aria-label="Menú principal">
+        <button class="nav-item active" data-page="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-page="contenido"><span>▤</span> Contenido</button>
+        <button class="nav-item" data-page="recordatorios"><span>♧</span> Recordatorios</button>
+        <button class="nav-item" data-page="calendario"><span>▦</span> Agenda / Calendario</button>
+        <button class="nav-item" data-page="ubicacion"><span>⌖</span> Ubicación de servicios</button>
+        <button class="nav-item" data-page="notificaciones"><span>♢</span> Notificaciones <i id="navBadge">3</i></button>
+        <button class="nav-item" data-page="chatbot"><span>◉</span> Chatbot</button>
+        <button class="nav-item" data-page="material"><span>▱</span> Material de apoyo</button>
+        <button class="nav-item" data-page="campana"><span>▧</span> Campaña</button>
+        <button class="nav-item" data-page="foro"><span>☷</span> Foro comunitario</button>
+        <button class="nav-item" data-page="portafolio"><span>⇧</span> Mi portafolio</button>
+        <button class="nav-item" data-page="desarrolladores"><span>♙</span> Desarrolladores</button>
+        <button class="nav-item" data-page="perfil"><span>◎</span> Mi perfil</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note">♡ Un espacio para aprender sin prejuicios.</div>
+        <button class="nav-item admin-nav" data-page="admin"><span>⚙</span> Administrador</button>
+        <button class="nav-item" id="logoutBtn" hidden><span>↪</span> Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <div class="crumb"><span class="dot"></span> Plataforma de concientización y apoyo juvenil</div>
+        <div class="top-actions">
+          <button class="icon-button" data-page="notificaciones" aria-label="Notificaciones">♧<span class="tiny-badge" id="topBadge">3</span></button>
+          <button class="user-chip" data-page="perfil"><span class="avatar-mini">A</span><span id="headerUser">Hola, Alumno</span><span>⌄</span></button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-inicio">
+        <div class="welcome-banner">
+          <div class="welcome-copy">
+            <span class="eyebrow">TU ESPACIO DE CONFIANZA</span>
+            <h1>¡Bienvenido<span id="welcomeName"></span>! <span class="wave">✦</span></h1>
+            <p>Juntos construimos un mejor futuro. Infórmate, resuelve tus dudas y toma decisiones con responsabilidad.</p>
+            <button class="btn btn-primary" data-page="contenido">Explorar contenido <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <img src="imagenes/cecytem.jpg" alt="CECyTEM Villa Victoria" style="width:100%; height:100%; object-fit:cover; border-radius:16px;">
+            <div class="art-card" style="position:absolute; bottom:15px; background:rgba(255,255,255,0.9);">EDUSEX CECyTEM<br><small>Aprende · Decide · Cuídate</small></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">EXPLORA LA PLATAFORMA</span><h2>¿Qué te gustaría aprender hoy?</h2></div><span class="muted">Información clara y confiable</span></div>
+        <div class="feature-grid">
+          <button class="feature-card pink" data-page="contenido"><span class="feature-icon">♡</span><strong>Métodos anticonceptivos</strong><p>Conoce opciones, eficacia y uso responsable.</p><span class="card-link">Ver información →</span></button>
+          <button class="feature-card blue" data-page="apoyo-jovenes"><span class="feature-icon">✦</span><strong>¿Cómo puedo pedir apoyo?</strong><p>Ideas para hablar con alguien de confianza y encontrar orientación.</p><span class="card-link">Encontrar apoyo →</span></button>
+          <button class="feature-card purple" data-page="apoyo-familias"><span class="feature-icon">♡</span><strong>Apoyo para madres y padres</strong><p>Cómo escuchar, dialogar y acompañar sin juzgar.</p><span class="card-link">Guía para familias →</span></button>
+          <button class="feature-card mint" data-page="material"><span class="feature-icon">▤</span><strong>Material de apoyo</strong><p>Guías, lecturas y recursos para aprender a tu ritmo.</p><span class="card-link">Consultar recursos →</span></button>
+        </div>
+
+        <div class="section-heading section-gap"><div><span class="eyebrow">TU ESPACIO PERSONAL</span><h2>Accesos rápidos</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="calendario"><span class="quick-icon lavender">▦</span><span><strong>Agenda y calendario</strong><small>Organiza actividades y citas</small></span><b>›</b></button>
+          <button class="quick-card" data-page="recordatorios"><span class="quick-icon rose">♧</span><span><strong>Recordatorios</strong><small>Ten presentes tus pendientes</small></span><b>›</b></button>
+          <button class="quick-card" data-page="ubicacion"><span class="quick-icon teal">⌖</span><span><strong>Servicios de salud</strong><small>Encuentra lugares de orientación</small></span><b>›</b></button>
+          <button class="quick-card" data-page="chatbot"><span class="quick-icon bluebg">◉</span><span><strong>Chat de orientación</strong><small>Resuelve dudas generales</small></span><b>›</b></button>
+        </div>
+        <div class="notice-strip"><span>ⓘ</span><div><strong>Recuerda</strong><p>La información de esta plataforma es educativa y no sustituye la orientación de profesionales de salud. Puedes pedir ayuda sin sentir vergüenza.</p></div></div>
+      </section>
+
+      <section class="page" id="page-contenido">
+        <div class="page-heading"><div><span class="eyebrow">APRENDE A TU RITMO</span><h1>Contenido educativo</h1><p>Información sencilla para tomar decisiones informadas.</p></div><span class="progress-pill">Tu aprendizaje importa ♡</span></div>
+        <div class="content-layout">
+          <div class="module-list">
+            <button class="module active" data-topic="anticonceptivos"><span class="module-icon pinkbg">♡</span><span><strong>Módulo 1: Métodos anticonceptivos</strong><small>Opciones y prevención</small></span><b>›</b></button>
+            <button class="module" data-topic="derechos"><span class="module-icon bluebg">⚖</span><span><strong>Módulo 2: Derechos sexuales</strong><small>Respeto, privacidad y consentimiento</small></span><b>›</b></button>
+            <button class="module" data-topic="embarazo"><span class="module-icon mintbg">✿</span><span><strong>Módulo 3: Embarazo adolescente</strong><small>Prevención y proyecto de vida</small></span><b>›</b></button>
+            <button class="module" data-topic="comunicacion"><span class="module-icon purplebg">☏</span><span><strong>Módulo 4: Comunicación y apoyo</strong><small>Cómo pedir ayuda</small></span><b>›</b></button>
+          </div>
+          <article class="lesson-card" id="lessonContent">
+            <span class="lesson-tag">MÓDULO 1</span><h2>Métodos anticonceptivos</h2>
+            <p>Los métodos anticonceptivos ayudan a prevenir embarazos. Algunos también reducen el riesgo de infecciones de transmisión sexual (ITS).</p>
+            <div class="info-callout"><strong>Importante</strong><p>El condón, utilizado correctamente, ayuda a prevenir embarazos y reduce el riesgo de muchas ITS. Para elegir un método adecuado, consulta a personal de salud.</p></div>
+            <h3>Conoce algunas opciones</h3><ul><li><strong>Condón externo o interno:</strong> método de barrera; consulta cómo usarlo correctamente.</li><li><strong>Pastillas e inyecciones:</strong> métodos hormonales que requieren orientación sobre su uso.</li><li><strong>Implante y DIU:</strong> métodos de larga duración colocados por personal capacitado.</li><li><strong> métodos basados en el ciclo:</strong> requieren conocer el ciclo y pueden ser menos confiables en uso habitual.</li></ul>
+            <div class="lesson-footer"><span>♡ Aprende sin miedo a preguntar.</span><button class="btn btn-primary" id="markLesson">Marcar como leído ✓</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-apoyo-jovenes">
+        <div class="page-heading"><div><span class="eyebrow">NO TIENES QUE RESOLVERLO A SOLAS</span><h1>¿Cómo puedo pedir apoyo?</h1><p>Buscar orientación es una decisión responsable.</p></div></div>
+        <div class="support-grid">
+          <article class="content-panel"><span class="big-emoji">💬</span><h2>Habla con alguien de confianza</h2><p>Puede ser un familiar, docente, orientador escolar o profesional de salud. Busca un momento tranquilo y explica qué te preocupa.</p><ul><li>Di lo que sabes y lo que necesitas aclarar.</li><li>Pregunta sin temor a que te expliquen con palabras sencillas.</li><li>Si no te sientes escuchado, busca otra persona adulta de confianza.</li></ul></article>
+          <article class="content-panel"><span class="big-emoji">🩺</span><h2>Acércate a un servicio de salud</h2><p>El personal de salud puede ofrecer información sobre anticoncepción, pruebas, prevención de ITS y orientación confidencial según las normas aplicables.</p><button class="btn btn-outline" data-page="ubicacion">Ver servicios de salud →</button></article>
+          <article class="content-panel wide"><span class="big-emoji">🌱</span><h2>Tu proyecto de vida sigue siendo importante</h2><p>Si tú o alguien cercano enfrenta un embarazo o cree que podría existir uno, evita culpas y rumores. Busca orientación profesional, conoce las opciones disponibles y conversa sobre apoyos para continuar estudiando y cuidar el bienestar.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-apoyo-familias">
+        <div class="page-heading"><div><span class="eyebrow">ESCUCHAR TAMBIÉN ES ACOMPAÑAR</span><h1>Guía para madres, padres y familias</h1><p>Ideas para hablar sobre sexualidad y embarazo adolescente con respeto.</p></div></div>
+        <div class="family-hero"><div><span class="eyebrow">UN DIÁLOGO ABIERTO</span><h2>La confianza se construye con escucha, información y respeto.</h2><p>Las conversaciones tranquilas ayudan a que adolescentes puedan hacer preguntas y buscar apoyo a tiempo.</p></div><div class="family-heart">♡</div></div>
+        <div class="support-grid">
+          <article class="content-panel"><h2>01. Escucha sin juzgar</h2><p>Deja que la persona termine de hablar. Evita amenazas, burlas o comparaciones; primero intenta comprender qué necesita.</p></article>
+          <article class="content-panel"><h2>02. Habla con información confiable</h2><p>Resuelve dudas con fuentes de salud reconocidas y reconoce cuando sea necesario consultar a un profesional.</p></article>
+          <article class="content-panel"><h2>03. Acompaña y busca orientación</h2><p>Apoya el acceso a servicios de salud, orientación escolar y redes de apoyo. Respeta la privacidad y seguridad del adolescente.</p></article>
+          <article class="content-panel"><h2>Frases para comenzar</h2><p>“Puedes preguntarme sin miedo”. “Vamos a buscar información confiable juntos”. “Quiero escucharte y ayudarte”.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-recordatorios">
+        <div class="page-heading"><div><span class="eyebrow">ORGANIZA TU DÍA</span><h1>Recordatorios</h1><p>Agrega tus pendientes, actividades o citas.</p></div></div>
+        <form class="add-form" id="reminderForm"><input id="reminderText" placeholder="Escribe un recordatorio..." required maxlength="120"><input id="reminderDate" type="date" aria-label="Fecha del recordatorio"><button class="btn btn-primary">+ Agregar</button></form>
+        <div class="reminder-list" id="reminderList">
+          <div class="reminder-row"><span class="reminder-symbol pinkbg">✓</span><div><strong>Revisar material de prevención</strong><small>Actividad personal</small></div><span class="reminder-date">Pendiente</span><button class="round-check" aria-label="Completar">○</button></div>
+          <div class="reminder-row"><span class="reminder-symbol bluebg">▦</span><div><strong>Consultar dudas con orientación</strong><small>Si necesitas apoyo, pide una cita</small></div><span class="reminder-date">Cuando lo necesites</span><button class="round-check" aria-label="Completar">○</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-calendario">
+        <div class="page-heading"><div><span class="eyebrow">PLANEA CON TRANQUILIDAD</span><h1>Agenda y calendario</h1><p>Registra eventos personales, escolares o citas de orientación.</p></div></div>
+        <div class="calendar-layout"><article class="calendar-card"><div class="calendar-head"><button id="prevMonth" aria-label="Mes anterior">‹</button><h2 id="calendarTitle">Mes</h2><button id="nextMonth" aria-label="Mes siguiente">›</button></div><div class="calendar-grid" id="calendarGrid"></div></article>
+        <article class="events-card"><h2>Agregar evento</h2><form id="eventForm" class="stack-form"><label>Nombre del evento<input id="eventName" placeholder="Ej. Plática informativa" required maxlength="100"></label><label>Fecha<input id="eventDate" type="date" required></label><label>Hora<input id="eventTime" type="time" value="10:00"></label><button class="btn btn-primary">Guardar evento</button></form><h3>Próximos eventos</h3><div id="eventList" class="event-list"><p class="muted">Todavía no has agregado eventos.</p></div></article></div>
+      </section>
+
+      <section class="page" id="page-ubicacion">
+        <div class="page-heading"><div><span class="eyebrow">ORIENTACIÓN CERCANA</span><h1>Ubicación de servicios</h1><p>Consulta centros de atención y verifica sus datos antes de acudir.</p></div></div>
+        <div class="location-layout"><div class="service-list">
+          <article class="service-card"><span class="pin greenpin">⌖</span><div><strong>Centro de salud</strong><p>Villa Victoria, Estado de México</p><small>Consulta ubicación y horarios actualizados.</small><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/centro+de+salud+Villa+Victoria+Estado+de+M%C3%A9xico">Abrir en Google Maps ↗</a></div></article>
+          <article class="service-card"><span class="pin redpin">✚</span><div><strong>Hospital / atención médica</strong><p>Villa Victoria y zonas cercanas</p><small>Para urgencias, acude al servicio de emergencias local.</small><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+Villa+Victoria+Estado+de+M%C3%A9xico">Buscar hospitales ↗</a></div></article>
+          <article class="service-card"><span class="pin bluepin">♡</span><div><strong>Orientación escolar</strong><p>CECyTEM Villa Victoria</p><small>Pregunta en orientación o dirección sobre apoyo disponible.</small><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/CECyTEM+Villa+Victoria">Ver plantel en mapa ↗</a></div></article>
+          <div class="notice-strip"><span>ⓘ</span><div><strong>Antes de acudir</strong><p>Confirma dirección, horarios y servicios por medios oficiales. No se muestran ubicaciones exactas de personas particulares.</p></div></div>
+        </div><div class="map-panel"><div class="map-top"><strong>Mapa de referencia</strong><span>Villa Victoria, Edo. Méx.</span></div><iframe title="Mapa de Villa Victoria" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-100.05%2C19.40%2C-99.90%2C19.50&amp;layer=mapnik"></iframe><a class="map-link" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=Villa%20Victoria%2C%20Estado%20de%20M%C3%A9xico">Abrir mapa completo ↗</a></div></div>
+      </section>
+
+      <section class="page" id="page-notificaciones">
+        <div class="page-heading"><div><span class="eyebrow">AL DÍA</span><h1>Notificaciones y alertas</h1><p>Avisos de ejemplo para mostrar cómo funcionará el sistema.</p></div><button class="btn btn-outline" id="readAll">Marcar todo como leído</button></div>
+        <div class="notification-list" id="notificationList">
+          <article class="notification unread"><span class="notif-icon pinkbg">!</span><div><strong>Bienvenido a EduSex</strong><p>Explora los módulos de prevención y apoyo.</p><small>Mensaje de bienvenida · Hoy</small></div><span class="unread-dot"></span></article>
+          <article class="notification unread"><span class="notif-icon bluebg">i</span><div><strong>Material nuevo disponible</strong><p>Consulta las guías en la sección Material de apoyo.</p><small>Contenido · Hoy</small></div><span class="unread-dot"></span></article>
+          <article class="notification unread"><span class="notif-icon mintbg">✓</span><div><strong>Cuida tu privacidad</strong><p>No compartas contraseñas ni información personal en espacios públicos.</p><small>Seguridad · Hoy</small></div><span class="unread-dot"></span></article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN DEL CHATBOT CON LAS 50 PREGUNTAS EXACTAS -->
+      <section class="page" id="page-chatbot">
+        <div class="page-heading">
+          <div><span class="eyebrow">PREGUNTA CON CONFIANZA</span><h1>Chatbot de orientación</h1><p>Asistente informativo con respuestas generales. No reemplaza a profesionales.</p></div>
+          <span class="online-pill"><span></span> En línea</span>
+        </div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <span class="bot-avatar">✿</span>
+            <div><strong>Asistente EduSex</strong><small>Orientación educativa</small></div>
+            <button id="clearChat" class="text-button">Limpiar chat</button>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot">
+              <span class="bot-avatar small">✿</span>
+              <p>¡Hola! Soy el asistente informativo de EduSex. ¿En qué tema general puedo orientarte hoy? Selecciona una pregunta rápida o escribe tu duda.</p>
+            </div>
+            <div class="suggestions" style="max-height: 150px; overflow-y: auto; padding: 5px;">
+              <button>¿Qué son los métodos anticonceptivos?</button>
+              <button>¿Cómo funciona el condón?</button>
+              <button>¿Cuál es la efectividad de las pastillas?</button>
+              <button>¿Qué es el DIU?</button>
+              <button>¿Cómo se usa el implante subdérmico?</button>
+              <button>¿Qué es la inyección anticonceptiva?</button>
+              <button>¿Sirven las pastillas de emergencia siempre?</button>
+              <button>¿Cuándo acudir al médico por un método?</button>
+              <button>¿Los métodos protegen contra todas las ITS?</button>
+              <button>¿Qué son los métodos naturales?</button>
+              <button>¿Qué son las ITS?</button>
+              <button>¿Cómo prevenir el VIH?</button>
+              <button>¿Qué es el VPH?</button>
+              <button>¿Tienen síntomas todas las ITS?</button>
+              <button>¿Dónde hacer una prueba de ITS?</button>
+              <button>¿Qué hacer si tengo dudas sobre una infección?</button>
+              <button>¿El sida tiene cura?</button>
+              <button>¿Cómo se transmite el VPH?</button>
+              <button>¿La vacuna contra el VPH es segura?</button>
+              <button>¿Qué es la sífilis?</button>
+              <button>¿Qué implicaciones tiene el embarazo adolescente?</button>
+              <button>¿Cómo hacer una prueba de embarazo?</button>
+              <button>¿Qué hacer si sospecho un embarazo?</button>
+              <button>¿Puedo seguir estudiando si estoy embarazada?</button>
+              <button>¿Qué es un proyecto de vida?</button>
+              <button>La importancia de la planificación</button>
+              <button>Mitos sobre el embarazo</button>
+              <button>Apoyo psicológico en el embarazo</button>
+              <button>Cuál es el rol de la familia ante un embarazo</button>
+              <button>Dónde acudir en caso de emergencia obstétrica</button>
+              <button>Cuáles son mis derechos sexuales</button>
+              <button>Qué es el consentimiento</button>
+              <button>Se puede retirar el consentimiento</button>
+              <button>Qué hacer ante el acoso</button>
+              <button>Derecho a la privacidad</button>
+              <button>Respeto a la diversidad</button>
+              <button>Qué es la violencia de género</button>
+              <button>Igualdad de trato</button>
+              <button>Autonomía corporal</button>
+              <button>Dónde denunciar abusos</button>
+              <button>Cómo hablar con mis papás de sexualidad</button>
+              <button>Por qué da pena hablar de esto</button>
+              <button>Dónde está el departamento de orientación</button>
+              <button>Qué es EduSex</button>
+              <button>Puedo confiar en el orientador escolar</button>
+              <button>Cómo buscar servicios de salud cercanos</button>
+              <button>Es confidencial la atención médica</button>
+              <button>Qué hacer si un amigo necesita ayuda</button>
+              <button>Cómo usar los recordatorios de la app</button>
+              <button>Ayuda general</button>
+            </div>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" placeholder="Escribe tu pregunta..." autocomplete="off" required>
+            <button aria-label="Enviar mensaje">➤</button>
+          </form>
+          <p class="chat-disclaimer">Si existe una urgencia médica o no te sientes seguro, busca ayuda de una persona adulta de confianza o de servicios profesionales.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-material">
+        <div class="page-heading"><div><span class="eyebrow">RECURSOS PARA APRENDER</span><h1>Material de apoyo</h1><p>Guías y recursos que puedes consultar cuando lo necesites.</p></div></div>
+        <div class="resource-grid">
+          <article class="resource-card"><div class="resource-art pinkbg">♡</div><span class="resource-type">GUÍA INFORMATIVA</span><h2>Métodos anticonceptivos</h2><p>Introducción a métodos, prevención y consulta profesional.</p><a href="https://www.gob.mx/salud" target="_blank" rel="noopener">Consultar Secretaría de Salud ↗</a></article>
+          <article class="resource-card"><div class="resource-art bluebg">⚖</div><span class="resource-type">DERECHOS</span><h2>Salud sexual y reproductiva</h2><p>Información sobre derechos, respeto y acceso a orientación.</p><a href="https://www.gob.mx/inmujeres" target="_blank" rel="noopener">Consultar recurso institucional ↗</a></article>
+          <article class="resource-card"><div class="resource-art mintbg">✿</div><span class="resource-type">PROYECTO DE VIDA</span><h2>Prevención del embarazo adolescente</h2><p>Reflexiona sobre metas personales y redes de apoyo.</p><a href="https://www.gob.mx/conapo" target="_blank" rel="noopener">Consultar CONAPO ↗</a></article>
+          <article class="resource-card"><div class="resource-art purplebg">☏</div><span class="resource-type">COMUNICACIÓN</span><h2>Hablar en familia</h2><p>Consejos para conversar con empatía y escuchar sin juzgar.</p><button class="link-button" data-page="apoyo-familias">Abrir guía de familias →</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-campana">
+        <div class="page-heading"><div><span class="eyebrow">COMUNIDAD INFORMADA</span><h1>Mural de campaña</h1><p>Espacio para publicar carteles, fotografías y mensajes de concientización.</p></div><span class="progress-pill">Galería del equipo</span></div>
+        <div class="campaign-intro"><span>📣</span><div><h2>Informar también es prevenir</h2><p>Galería de imágenes de la campaña escolar de concientización.</p></div></div>
+        <div class="campaign-grid" id="campaignGrid">
+          <article class="campaign-card">
+            <div class="developer-photo"><img src="imagenes/campaña1.jpg" alt="Campaña 1" style="width:100%; height:220px; object-fit:cover; border-radius:12px;"></div>
+            <div class="campaign-caption"><span class="campaign-tag">CONCIENTIZACIÓN</span><h2>Información para la prevención</h2><p>Promoviendo decisiones informadas y responsables en nuestra comunidad escolar.</p></div>
+          </article>
+          <article class="campaign-card">
+            <div class="developer-photo"><img src="imagenes/campaña2.jpg" alt="Campaña 2" style="width:100%; height:220px; object-fit:cover; border-radius:12px;"></div>
+            <div class="campaign-caption"><span class="campaign-tag">PREVENCIÓN</span><h2>Un mensaje para jóvenes</h2><p>Espacio de diálogo, apoyo mutuo y concientización sobre nuestro futuro.</p></div>
+          </article>
+          <article class="campaign-card">
+            <div class="developer-photo"><img src="imagenes/campaña3.jpg" alt="Campaña 3" style="width:100%; height:220px; object-fit:cover; border-radius:12px;"></div>
+            <div class="campaign-caption"><span class="campaign-tag">APOYO</span><h2>Infórmate y pide ayuda</h2><p>Acompañamiento escolar y recursos informativos al alcance de todos.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-foro">
+        <div class="page-heading"><div><span class="eyebrow">APRENDER EN COMUNIDAD</span><h1>Foro comunitario</h1><p>Comparte mensajes respetuosos y preguntas generales. No publiques datos personales.</p></div></div>
+        <form class="forum-compose" id="forumForm"><div class="avatar-mini">A</div><textarea id="forumText" placeholder="Escribe un mensaje respetuoso para la comunidad..." maxlength="400" required></textarea><button class="btn btn-primary">Publicar</button></form>
+        <div class="forum-feed" id="forumFeed"><article class="forum-post"><div class="post-head"><span class="avatar-mini blue-avatar">E</span><div><strong>Equipo EduSex</strong><small>Publicación informativa</small></div><span class="post-tag">Bienvenida</span></div><p>Este foro es para compartir información general y aprender con respeto. Evitemos burlas, rumores y datos personales.</p><div class="post-actions">♡ <span>Cuida a la comunidad</span></div></article></div>
+      </section>
+
+      <section class="page" id="page-portafolio">
+        <div class="page-heading"><div><span class="eyebrow">TUS ARCHIVOS</span><h1>Mi portafolio</h1><p>Selecciona archivos para verlos listados en esta sesión del navegador.</p></div></div>
+        <div class="portfolio-upload"><span class="upload-cloud">⇧</span><h2>Agrega tus archivos</h2><p>Selecciona documentos, presentaciones o imágenes del proyecto.</p><label class="btn btn-primary file-label">Seleccionar archivos<input type="file" id="fileInput" multiple hidden></label><small>Los archivos se muestran localmente; esta versión no los sube a un servidor.</small></div>
+        <h2 class="subheading">Archivos seleccionados</h2><div class="file-list" id="fileList"><p class="muted">Todavía no has seleccionado archivos.</p></div>
+      </section>
+
+      <section class="page" id="page-desarrolladores">
+        <div class="page-heading"><div><span class="eyebrow">CONOCE AL EQUIPO</span><h1>Desarrolladores</h1><p>Integrantes responsables de diseñar y construir EduSex Villa Victoria.</p></div><span class="progress-pill">Equipo de 5 integrantes</span></div>
+        <div class="developers-grid">
+          <article class="developer-card"><div class="developer-photo"><span>＋</span><small><img src="imagenes/imagen1.jpg" alt="" height="200px" width="300px"></small></div><div class="developer-info"><span class="role-tag">DESARROLLADOR/A 1</span><h2>Areli</h2><p>Escribe aquí su participación en el proyecto, por ejemplo: diseño de interfaces y organización de contenidos.</p></div></article>
+          <article class="developer-card"><div class="developer-photo"><span>＋</span><small><img src="imagenes/imagen2.jpg" alt="" height="200px" width="300px"></small></div><div class="developer-info"><span class="role-tag">DESARROLLADOR/A 2</span><h2>Mishel</h2><p>Describe las tareas que realizó: programación, estructura de páginas o navegación.</p></div></article>
+          <article class="developer-card"><div class="developer-photo"><span>＋</span><small><img src="imagenes/imagen3.jpg" alt="" height="200px" width="300px"></small></div><div class="developer-info"><span class="role-tag">DESARROLLADOR/A 3</span><h2>Alan</h2><p>Describe su aportación, como investigación y revisión de información educativa.</p></div></article>
+          <article class="developer-card"><div class="developer-photo"><span>＋</span><small><img src="imagenes/imagen4.jpg" alt="" height="200px" width="300px"></small></div><div class="developer-info"><span class="role-tag">DESARROLLADOR/A 4</span><h2>Yuliet</h2><p>Escribe su trabajo, como elaboración de recursos, campaña y material visual.</p></div></article>
+          <article class="developer-card"><div class="developer-photo"><span>＋</span><small><img src="imagenes/imagen5.jpg" alt="" height="200px" width="300px"></small></div><div class="developer-info"><span class="role-tag">DESARROLLADOR/A 5</span><h2>Joselin</h2><p>Agrega la actividad que realizó y cómo contribuyó al resultado final.</p></div></article>
+        </div>
+        <div class="notice-strip"><span>✎</span><div><strong>Personaliza las fichas</strong><p>Consulta README.txt para reemplazar las fotos y cambiar los nombres y descripciones.</p></div></div>
+      </section>
+
+      <section class="page" id="page-perfil">
+        <div class="page-heading"><div><span class="eyebrow">TU CUENTA</span><h1>Mi perfil</h1><p>Personaliza los datos que aparecen en esta demostración.</p></div></div>
+        <div class="profile-layout"><article class="profile-card"><div class="profile-cover"></div><div class="profile-main"><div class="profile-avatar" id="profileAvatar">A</div><h2 id="profileName">Alumno EduSex</h2><p id="profileEmail" class="muted">alumno@edusex.local</p><span class="student-pill">Estudiante</span><form id="profileForm" class="stack-form profile-form"><label>Nombre para mostrar<input id="profileNameInput" value="Alumno EduSex" maxlength="50" required></label><label>Correo (opcional)<input id="profileEmailInput" type="email" placeholder="tucorreo@ejemplo.com"></label><label>Grupo (opcional)<input id="profileGroupInput" placeholder="Ej. 402"></label><button class="btn btn-primary">Guardar perfil</button></form></div></article><article class="profile-stats"><h2>Mi actividad</h2><div class="stat-row"><span>Contenido leído</span><strong id="readCount">0 módulos</strong></div><div class="stat-bar"><span id="readBar"></span></div><div class="stat-row"><span>Recordatorios completados</span><strong id="completedCount">0</strong></div><div class="stat-row"><span>Eventos en agenda</span><strong id="eventCount">0</strong></div><div class="profile-tip">♡ Avanza a tu ritmo. No necesitas completar todo de una sola vez.</div></article></div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-heading"><div><span class="eyebrow">ACCESO RESTRINGIDO</span><h1>Panel de administrador</h1><p>Acceso de demostración para gestionar la plataforma escolar.</p></div></div>
+        <div class="admin-login" id="adminLogin"><div class="admin-symbol">⚙</div><h2>Ingreso de administrador</h2><p>Introduce las credenciales de demostración.</p><form id="adminForm" class="stack-form"><label>Usuario<input id="adminUser" autocomplete="username" required placeholder="Usuario administrador"></label><label>Contraseña<input id="adminPass" type="password" autocomplete="current-password" required placeholder="Contraseña"></label><button class="btn btn-primary">Entrar al panel</button></form><p class="demo-hint">Demo local: <code>admin</code> / <code>EduSex2026!</code></p><p class="small-muted">Estas credenciales son solo para demostración escolar. No uses esta versión para datos reales: la autenticación necesita un servidor seguro.</p></div>
+        <div class="admin-dashboard" id="adminDashboard" hidden><div class="admin-success"><span>✓</span><div><h2>¡Bienvenido, administrador!</h2><p>Este panel es una demostración local de gestión.</p></div><button class="btn btn-outline" id="adminLogout">Salir</button></div><div class="admin-stats"><div><span>12</span><small>Secciones del sitio</small></div><div><span>5</span><small>Fichas de equipo</small></div><div><span>3</span><small>Espacios de campaña</small></div></div><div class="admin-tools"><article><h3>Contenido educativo</h3><p>Revisa los módulos y actualiza la información desde los archivos del proyecto.</p><button class="btn btn-outline" data-page="contenido">Ver módulos</button></article><article><h3>Campaña y desarrolladores</h3><p>Personaliza las fotografías y textos de la galería escolar.</p><button class="btn btn-outline" data-page="campana">Editar mural</button></article><article><h3>Alertas y agenda</h3><p>Prueba las notificaciones, recordatorios y eventos.</p><button class="btn btn-outline" data-page="notificaciones">Ver alertas</button></article></div></div>
+      </section>
+
+      <footer class="footer"><span>✿ EduSex Villa Victoria</span><span>Aprender, prevenir y acompañar con respeto.</span><span>Proyecto escolar · Versión demostrativa</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pages = [...document.querySelectorAll('.page')];
+      const navItems = [...document.querySelectorAll('[data-page]')];
+      const sidebar = document.getElementById('sidebar');
+      const toastBox = document.getElementById('toast');
+      let toastTimer;
+
+      function toast(message) {
+        if (!toastBox) return;
+        toastBox.textContent = message;
+        toastBox.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2800);
+      }
+
+      function goPage(name) {
+        pages.forEach(p => p.classList.toggle('active', p.id === `page-${name}`));
+        document.querySelectorAll('.nav-list .nav-item').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+        if (sidebar) sidebar.classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navItems.forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
+        if (b.dataset.page) goPage(b.dataset.page);
+      }));
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu && sidebar) {
+        mobileMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+      }
+
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          const headerUser = document.getElementById('headerUser');
+          const welcomeName = document.getElementById('welcomeName');
+          if (headerUser) headerUser.textContent = 'Hola, Alumno';
+          if (welcomeName) welcomeName.textContent = '';
+          logoutBtn.hidden = true;
+          toast('Sesión de demostración cerrada.');
+          goPage('inicio');
+        });
+      }
+
+      const topicData = {
+        anticonceptivos: { tag: 'MÓDULO 1', title: 'Métodos anticonceptivos', intro: 'Los métodos anticonceptivos ayudan a prevenir embarazos. Algunos también reducen el riesgo de infecciones de transmisión sexual (ITS).', note: 'El condón, utilizado correctamente, ayuda a prevenir embarazos y reduce el riesgo de muchas ITS. Para elegir un método adecuado, consulta a personal de salud.', heading: 'Conoce algunas opciones', items: ['Condón externo o interno: método de barrera; consulta cómo usarlo correctamente.', 'Pastillas e inyecciones: métodos hormonales que requieren orientación sobre su uso.', 'Implante y DIU: métodos de larga duración colocados por personal capacitado.', 'Métodos basados en el ciclo: requieren conocer el ciclo y pueden ser menos confiables en uso habitual.'] },
+        derechos: { tag: 'MÓDULO 2', title: 'Derechos sexuales y reproductivos', intro: 'Todas las personas merecen información clara, respeto, privacidad y atención de salud sin discriminación.', note: 'El consentimiento debe ser libre, informado y puede retirarse. Nadie debe presionarte para realizar algo que no deseas.', heading: 'Recuerda tus derechos', items: ['Recibir información científica y apropiada para tu edad.', 'Poder hacer preguntas y expresar límites personales.', 'Buscar atención de salud respetuosa y orientación confiable.', 'Pedir apoyo a una persona adulta de confianza si sientes presión o inseguridad.'] },
+        embarazo: { tag: 'MÓDULO 3', title: 'Embarazo adolescente', intro: 'Un embarazo durante la adolescencia puede implicar retos de salud, educación, economía y proyecto de vida. La información y el apoyo oportuno son importantes.', note: 'Evita culpar o estigmatizar. Si existe la posibilidad de un embarazo, una prueba y la orientación de personal de salud ayudan a conocer los siguientes pasos.', heading: 'Prevención y acompañamiento', items: ['Conoce los métodos anticonceptivos y consulta cómo utilizarlos correctamente.', 'Habla con una persona de confianza y con personal de salud.', 'Busca información en fuentes oficiales, no solo en redes sociales.', 'Si alguien está embarazada, merece respeto, atención médica y apoyo para continuar sus estudios.'] },
+        comunicacion: { tag: 'MÓDULO 4', title: 'Comunicación y apoyo', intro: 'Hablar sobre dudas de sexualidad puede dar vergüenza, pero pedir información es una forma de cuidarse.', note: 'No tienes que compartir detalles personales en internet para recibir orientación. Cuida tu privacidad y elige personas confiables.', heading: 'Formas de pedir ayuda', items: ['Elige un momento tranquilo para conversar.', 'Explica qué te preocupa y qué información necesitas.', 'Pide que te acompañen a orientación escolar o a un servicio de salud.', 'Si una persona no te escucha o te hace sentir inseguro, busca otra fuente de apoyo.'] }
+      };
+
+      let readTopics = new Set();
+      document.querySelectorAll('.module').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.module').forEach(x => x.classList.toggle('active', x === btn));
+        const d = topicData[btn.dataset.topic];
+        const lessonContent = document.getElementById('lessonContent');
+        if (lessonContent && d) {
+          lessonContent.innerHTML = `<span class="lesson-tag">${d.tag}</span><h2>${d.title}</h2><p>${d.intro}</p><div class="info-callout"><strong>Importante</strong><p>${d.note}</p></div><h3>${d.heading}</h3><ul>${d.items.map(x => `<li>${x}</li>`).join('')}</ul><div class="lesson-footer"><span>♡ Aprende sin miedo a preguntar.</span><button class="btn btn-primary" id="markLesson">Marcar como leído ✓</button></div>`;
+          const markLessonBtn = document.getElementById('markLesson');
+          if (markLessonBtn) {
+            markLessonBtn.addEventListener('click', () => {
+              readTopics.add(btn.dataset.topic);
+              updateStats();
+              toast('Módulo marcado como leído.');
+            });
+          }
+        }
+      }));
+
+      const markLessonInitial = document.getElementById('markLesson');
+      if (markLessonInitial) {
+        markLessonInitial.addEventListener('click', () => {
+          readTopics.add('anticonceptivos');
+          updateStats();
+          toast('Módulo marcado como leído.');
+        });
+      }
+
+      function updateStats() {
+        const readCount = document.getElementById('readCount');
+        const readBar = document.getElementById('readBar');
+        const completedCount = document.getElementById('completedCount');
+        const eventCount = document.getElementById('eventCount');
+
+        if (readCount) readCount.textContent = `${readTopics.size} módulo${readTopics.size === 1 ? '' : 's'}`;
+        if (readBar) readBar.style.width = `${(readTopics.size / 4) * 100}%`;
+        if (completedCount) completedCount.textContent = document.querySelectorAll('.reminder-row.done').length;
+        if (eventCount) eventCount.textContent = events.length;
+      }
+
+      const reminderForm = document.getElementById('reminderForm');
+      if (reminderForm) {
+        reminderForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const reminderText = document.getElementById('reminderText');
+          const reminderDate = document.getElementById('reminderDate');
+          const reminderList = document.getElementById('reminderList');
+          if (!reminderText) return;
+          const text = reminderText.value.trim();
+          if (!text) return;
+          const date = reminderDate ? reminderDate.value : '';
+          const row = document.createElement('div');
+          row.className = 'reminder-row';
+          row.innerHTML = `<span class="reminder-symbol purplebg">✓</span><div><strong></strong><small>Recordatorio personal</small></div><span class="reminder-date"></span><button class="round-check" aria-label="Completar">○</button>`;
+          row.querySelector('strong').textContent = text;
+          row.querySelector('.reminder-date').textContent = date || 'Pendiente';
+          if (reminderList) reminderList.prepend(row);
+
+          const checkBtn = row.querySelector('button');
+          if (checkBtn) {
+            checkBtn.addEventListener('click', () => {
+              row.classList.toggle('done');
+              checkBtn.textContent = row.classList.contains('done') ? '✓' : '○';
+              updateStats();
+            });
+          }
+          reminderForm.reset();
+          updateStats();
+          toast('Recordatorio agregado.');
+        });
+      }
+
+      document.querySelectorAll('.round-check').forEach(b => b.addEventListener('click', () => {
+        const row = b.closest('.reminder-row');
+        if (row) {
+          row.classList.toggle('done');
+          b.textContent = row.classList.contains('done') ? '✓' : '○';
+          updateStats();
+        }
+      }));
+
+      let calendarDate = new Date();
+      let events = [];
+
+      function isoDate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function renderCalendar() {
+        const calendarTitle = document.getElementById('calendarTitle');
+        const grid = document.getElementById('calendarGrid');
+        if (!grid) return;
+        const y = calendarDate.getFullYear(), m = calendarDate.getMonth();
+        if (calendarTitle) {
+          calendarTitle.textContent = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric' }).format(calendarDate);
+        }
+        grid.innerHTML = '';
+        ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].forEach(n => {
+          const el = document.createElement('div');
+          el.className = 'calendar-day-name';
+          el.textContent = n;
+          grid.appendChild(el);
+        });
+        const first = new Date(y, m, 1);
+        let offset = (first.getDay() + 6) % 7;
+        for (let i = 0; i < offset; i++) {
+          const el = document.createElement('div');
+          el.className = 'calendar-day empty';
+          grid.appendChild(el);
+        }
+        const days = new Date(y, m + 1, 0).getDate();
+        for (let d = 1; d <= days; d++) {
+          const key = isoDate(new Date(y, m, d));
+          const el = document.createElement('button');
+          el.className = 'calendar-day';
+          el.textContent = d;
+          if (key === isoDate(new Date())) el.classList.add('today');
+          if (events.some(ev => ev.date === key)) el.classList.add('has-event');
+          el.title = events.filter(ev => ev.date === key).map(ev => ev.name).join(', ');
+          el.addEventListener('click', () => {
+            const eventDateInput = document.getElementById('eventDate');
+            const eventNameInput = document.getElementById('eventName');
+            if (eventDateInput) eventDateInput.value = key;
+            if (eventNameInput) eventNameInput.focus();
+            toast(`Fecha seleccionada: ${key}`);
+          });
+          grid.appendChild(el);
+        }
+      }
+
+      function renderEvents() {
+        const list = document.getElementById('eventList');
+        if (!list) return;
+        list.innerHTML = '';
+        if (!events.length) {
+          list.innerHTML = '<p class="muted">Todavía no has agregado eventos.</p>';
+          return;
+        }
+        events.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).forEach(ev => {
+          const el = document.createElement('div');
+          el.className = 'event-item';
+          const title = document.createElement('strong');
+          title.textContent = ev.name;
+          const meta = document.createElement('small');
+          meta.textContent = `${ev.date} · ${ev.time || 'Hora no definida'}`;
+          el.append(title, meta);
+          list.appendChild(el);
+        });
+      }
+
+      const prevMonthBtn = document.getElementById('prevMonth');
+      const nextMonthBtn = document.getElementById('nextMonth');
+      if (prevMonthBtn) prevMonthBtn.addEventListener('click', () => { calendarDate.setMonth(calendarDate.getMonth() - 1); renderCalendar(); });
+      if (nextMonthBtn) nextMonthBtn.addEventListener('click', () => { calendarDate.setMonth(calendarDate.getMonth() + 1); renderCalendar(); });
+
+      const eventForm = document.getElementById('eventForm');
+      if (eventForm) {
+        eventForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const eventName = document.getElementById('eventName');
+          const eventDate = document.getElementById('eventDate');
+          const eventTime = document.getElementById('eventTime');
+          if (!eventName || !eventDate) return;
+          events.push({ name: eventName.value.trim(), date: eventDate.value, time: eventTime ? eventTime.value : '' });
+          eventForm.reset();
+          renderCalendar();
+          renderEvents();
+          updateStats();
+          toast('Evento guardado en esta sesión.');
+        });
+      }
+      renderCalendar();
+
+      function updateNotifications() {
+        const n = document.querySelectorAll('.notification.unread').length;
+        const navBadge = document.getElementById('navBadge');
+        const topBadge = document.getElementById('topBadge');
+        if (navBadge) { navBadge.textContent = n; navBadge.hidden = n === 0; }
+        if (topBadge) { topBadge.textContent = n; topBadge.hidden = n === 0; }
+      }
+
+      const readAllBtn = document.getElementById('readAll');
+      if (readAllBtn) {
+        readAllBtn.addEventListener('click', () => {
+          document.querySelectorAll('.notification').forEach(n => {
+            n.classList.remove('unread');
+            n.querySelector('.unread-dot')?.remove();
+          });
+          updateNotifications();
+          toast('Todas las notificaciones están marcadas como leídas.');
+        });
+      }
+
+      document.querySelectorAll('.suggestions button').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
+
+      const chatForm = document.getElementById('chatForm'), chatInput = document.getElementById('chatInput'), chatMessages = document.getElementById('chatMessages');
+
+      function chatReply(text) {
+        const t = text.toLowerCase().trim();
+
+        if(t.includes('1') || t.includes('qué son los métodos anticonceptivos') || t.includes('que son los metodos anticonceptivos')) return 'Los métodos anticonceptivos son herramientas y opciones que ayudan a prevenir embarazos no planeados y algunos protegen contra infecciones.';
+        if(t.includes('2') || t.includes('cómo funciona el condón') || t.includes('como funciona el condon')) return 'El condón actúa como un método de barrera que impide el paso de fluidos y reduce significativamente el riesgo de embarazos e ITS.';
+        if(t.includes('3') || t.includes('cuál es la efectividad de las pastillas') || t.includes('cual es la efectividad de las pastillas')) return 'Las pastillas anticonceptivas tienen una alta efectividad si se toman diariamente y a la misma hora, bajo supervisión médica.';
+        if(t.includes('4') || t.includes('qué es el diu') || t.includes('que es el diu')) return 'El DIU (Dispositivo Intrauterino) es un pequeño aparato colocado por profesionales en el útero para prevenir embarazos por varios años.';
+        if(t.includes('5') || t.includes('cómo se usa el implante subdérmico') || t.includes('como se usa el implante subdermico')) return 'El implante es una varilla flexible que el personal de salud coloca bajo la piel del brazo para liberar hormonas protectoras de larga duración.';
+        if(t.includes('6') || t.includes('qué es la inyección anticonceptiva') || t.includes('que es la inyeccion anticonceptiva')) return 'Es un método hormonal que se aplica de forma mensual o trimestral mediante una inyección administrada por personal calificado.';
+        if(t.includes('7') || t.includes('sirven las pastillas de emergencia siempre') || t.includes('pastilla del dia siguiente')) return 'La pastilla de emergencia es de uso exclusivo para situaciones imprevistas o fallas; no debe usarse como método anticonceptivo regular.';
+        if(t.includes('8') || t.includes('cuándo acudir al médico por un método') || t.includes('cuando acudir al medico')) return 'Debes acudir al centro de salud u orientador para que te evalúen y te receten el método más adecuado para ti.';
+        if(t.includes('9') || t.includes('los métodos protegen contra todas las its') || t.includes('protegen contra todas las its')) return 'No todos; únicamente los métodos de barrera (como los condones) reducen de manera eficaz el riesgo de contraer ITS.';
+        if(t.includes('10') || t.includes('qué son los métodos naturales') || t.includes('que son los metodos naturales')) return 'Son aquellos basados en el cálculo del ciclo menstrual; requieren mucha disciplina y su efectividad suele ser menor en la adolescencia.';
+
+        if(t.includes('11') || t.includes('qué son las its') || t.includes('que son las its')) return 'Son infecciones que se contagian principalmente a través de las relaciones sexuales sin protección.';
+        if(t.includes('12') || t.includes('cómo prevenir el vih') || t.includes('como prevenir el vih')) return 'El VIH se previene principalmente usando condón en cada relación sexual y evitando compartir jeringas.';
+        if(t.includes('13') || t.includes('qué es el vph') || t.includes('que es el vph')) return 'El Virus del Papiloma Humano es una infección muy común; existen vacunas de prevención y revisiones médicas para detectarlo a tiempo.';
+        if(t.includes('14') || t.includes('tienen síntomas todas las its') || t.includes('sintomas de its')) return 'No todas presentan molestias visibles, por lo que las pruebas médicas periódicas son de suma importancia.';
+        if(t.includes('15') || t.includes('dónde hacer una prueba de its') || t.includes('prueba de its')) return 'Puedes realizarlas de forma confidencial en centros de salud y hospitales locales autorizados.';
+        if(t.includes('16') || t.includes('qué hacer si tengo dudas sobre una infección') || t.includes('dudas sobre una infeccion')) return 'Lo más seguro es mantener la calma y acudir a valoración con un profesional de la salud.';
+        if(t.includes('17') || t.includes('el sida tiene cura') || t.includes('cura para el sida')) return 'El VIH no tiene cura definitiva, pero con el tratamiento antirretroviral actual se puede llevar una vida estable y controlada.';
+        if(t.includes('18') || t.includes('cómo se transmite el vph') || t.includes('se transmite el vph')) return 'Se transmite mediante el contacto piel a piel durante las relaciones sexuales.';
+        if(t.includes('19') || t.includes('la vacuna contra el vph es segura') || t.includes('vacuna vph segura')) return 'Sí, la vacuna es segura, recomendada por autoridades sanitarias y forma parte de los esquemas de prevención.';
+        if(t.includes('20') || t.includes('qué es la sífilis') || t.includes('que es la sifilis')) return 'Es una ITS bacteriana que se cura con tratamiento médico oportuno indicado por un especialista.';
+
+        if(t.includes('21') || t.includes('qué implicaciones tiene el embarazo adolescente') || t.includes('implicaciones del embarazo')) return 'Representa retos importantes en la salud, la economía, la continuidad escolar y el desarrollo del proyecto de vida.';
+        if(t.includes('22') || t.includes('cómo hacer una prueba de embarazo') || t.includes('prueba de embarazo')) return 'Se puede realizar una prueba casera de farmacia o acudir al laboratorio/centro de salud para obtener un resultado confiable.';
+        if(t.includes('23') || t.includes('qué hacer si sospecho un embarazo') || t.includes('sospecho un embarazo')) return 'Mantén la calma, busca el apoyo de una persona adulta de confianza y acude a orientación médica.';
+        if(t.includes('24') || t.includes('puedo seguir estudiando si estoy embarazada') || t.includes('seguir estudiando embarazada')) return 'Sí, tienes derecho a continuar con tu educación y cuentas con respaldo institucional y programas de apoyo.';
+        if(t.includes('25') || t.includes('qué es un proyecto de vida') || t.includes('proyecto de vida')) return 'Es el conjunto de metas, sueños y planes personales, profesionales y escolares que deseas cumplir.';
+        if(t.includes('26') || t.includes('la importancia de la planificación') || t.includes('importancia de la planificacion')) return 'Planificar te permite tomar decisiones informadas y responsables sobre tu futuro.';
+        if(t.includes('27') || t.includes('mitos sobre el embarazo') || t.includes('mitos del embarazo')) return 'Existen muchos mitos falsos; confía únicamente en datos científicos y médicos comprobados.';
+        if(t.includes('28') || t.includes('apoyo psicológico en el embarazo') || t.includes('apoyo psicologico')) return 'El acompañamiento emocional y psicológico ayuda a tomar mejores decisiones y reducir el estrés.';
+        if(t.includes('29') || t.includes('cuál es el rol de la familia ante un embarazo') || t.includes('rol de la familia')) return 'Brindar escucha, comprensión, diálogo sin juzgar y apoyo para buscar alternativas saludables.';
+        if(t.includes('30') || t.includes('dónde acudir en caso de emergencia obstétrica') || t.includes('emergencia obstetrica')) return 'Acude de inmediato al área de urgencias del hospital o centro médico más cercano.';
+
+        if(t.includes('31') || t.includes('cuáles son mis derechos sexuales') || t.includes('derechos sexuales')) return 'Tienes derecho a recibir información científica, decidir sobre tu cuerpo y vivir libre de violencia.';
+        if(t.includes('32') || t.includes('qué es el consentimiento') || t.includes('que es el consentimiento')) return 'Es la aceptación voluntaria, libre, clara y consciente que se da para cualquier relación o contacto físico.';
+        if(t.includes('33') || t.includes('se puede retirar el consentimiento') || t.includes('retirar el consentimiento')) return 'Sí, el consentimiento puede retirarse en cualquier momento si te sientes incómodo o inseguro.';
+        if(t.includes('34') || t.includes('qué hacer ante el acoso') || t.includes('que hacer ante el acoso')) return 'Repórtalo de inmediato con tus profesores, orientadores escolares o autoridades competentes.';
+        if(t.includes('35') || t.includes('derecho a la privacidad') || t.includes('privacidad')) return 'Tienes derecho a que se respete tu intimidad y a no compartir imágenes o datos personales bajo presión.';
+        if(t.includes('36') || t.includes('respeto a la diversidad') || t.includes('diversidad')) return 'Todas las personas merecen respeto sin importar su orientación sexual o identidad de género.';
+        if(t.includes('37') || t.includes('qué es la violencia de género') || t.includes('violencia de genero')) return 'Es cualquier acto de violencia basado en género que cause daño físico, psicológico o sexual.';
+        if(t.includes('38') || t.includes('igualdad de trato') || t.includes('igualdad')) return 'Hombres y mujeres tienen los mismos derechos y obligaciones en la sociedad.';
+        if(t.includes('39') || t.includes('autonomía corporal') || t.includes('autonomia')) return 'Significa que tú eres la única persona dueña y responsable de las decisiones sobre tu cuerpo.';
+        if(t.includes('40') || t.includes('dónde denunciar abusos') || t.includes('denunciar abusos')) return 'Acude con las autoridades escolares de apoyo o instituciones legales especializadas de protección.';
+
+        if(t.includes('41') || t.includes('cómo hablar con mis papás de sexualidad') || t.includes('hablar con mis papas')) return 'Busca un momento tranquilo, expresa tus dudas con sinceridad y recuerda que la app incluye guías para familias.';
+        if(t.includes('42') || t.includes('por qué da pena hablar de esto') || t.includes('da pena hablar de esto')) return 'Es completamente normal sentir pena al inicio, pero la salud sexual es un tema natural de autocuidado.';
+        if(t.includes('43') || t.includes('dónde está el departamento de orientación') || t.includes('departamento de orientacion')) return 'En tu plantel escolar (como CECyTEM Villa Victoria) puedes preguntar directamente en dirección u orientación.';
+        if(t.includes('44') || t.includes('qué es edusex') || t.includes('que es edusex')) return 'EduSex es tu plataforma juvenil escolar diseñada para brindarte información confiable, prevención y apoyo.';
+        if(t.includes('45') || t.includes('puedo confiar en el orientador escolar') || t.includes('confiar en el orientador')) return 'Sí, el personal de orientación escolar está capacitado para escucharte con respeto y confidencialidad.';
+        if(t.includes('46') || t.includes('cómo buscar servicios de salud cercanos') || t.includes('servicios de salud cercanos')) return 'Puedes consultar la sección "Ubicación de servicios" en esta plataforma para ver centros médicos en Villa Victoria.';
+        if(t.includes('47') || t.includes('es confidencial la atención médica') || t.includes('atencion medica confidencial')) return 'Sí, el personal de salud tiene la obligación ética y profesional de guardar la confidencialidad de tus datos.';
+        if(t.includes('48') || t.includes('qué hacer si un amigo necesita ayuda') || t.includes('amigo necesita ayuda')) return 'Escúchalo sin juzgar y sugiérele que se acerque a un adulto de confianza o a los servicios de orientación.';
+        if(t.includes('49') || t.includes('cómo usar los recordatorios de la app') || t.includes('usar los recordatorios')) return 'Ve a la sección "Recordatorios" del menú para agregar tus pendientes escolares y actividades personales.';
+        if(t.includes('50') || t.includes('hola') || t.includes('buenos dias') || t.includes('ayuda general')) return '¡Hola! Soy tu asistente virtual de EduSex Villa Victoria. ¿En qué tema de salud, prevención o apoyo puedo orientarte hoy?';
+
+        return 'Puedo compartir información general sobre métodos anticonceptivos, prevención de ITS, derechos sexuales, embarazo adolescente y cómo pedir apoyo. Escribe una pregunta o número del 1 al 50 para conocer más detalles.';
+      }
+
+      function sendChat(text) {
+        if (!text.trim() || !chatMessages) return;
+        const user = document.createElement('div');
+        user.className = 'chat-message user';
+        const p = document.createElement('p');
+        p.textContent = text;
+        user.appendChild(p);
+        chatMessages.appendChild(user);
+
+        const bot = document.createElement('div');
+        bot.className = 'chat-message bot';
+        const av = document.createElement('span');
+        av.className = 'bot-avatar small';
+        av.textContent = '✿';
+        const bp = document.createElement('p');
+        bp.textContent = chatReply(text);
+        bot.append(av, bp);
+        chatMessages.appendChild(bot);
+
+        if (chatInput) chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      if (chatForm) {
+        chatForm.addEventListener('submit', e => {
+          e.preventDefault();
+          if (chatInput) sendChat(chatInput.value);
+        });
+      }
+
+      const clearChatBtn = document.getElementById('clearChat');
+      if (clearChatBtn && chatMessages) {
+        clearChatBtn.addEventListener('click', () => {
+          chatMessages.innerHTML = '<div class="chat-message bot"><span class="bot-avatar small">✿</span><p>¡Hola! Soy el asistente informativo de EduSex. ¿En qué tema general puedo orientarte hoy?</p></div>';
+          toast('Conversación limpiada.');
+        });
+      }
+
+      const forumForm = document.getElementById('forumForm');
+      if (forumForm) {
+        forumForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const forumText = document.getElementById('forumText');
+          const forumFeed = document.getElementById('forumFeed');
+          if (!forumText) return;
+          const text = forumText.value.trim();
+          if (!text) return;
+          const post = document.createElement('article');
+          post.className = 'forum-post';
+          post.innerHTML = `<div class="post-head"><span class="avatar-mini">A</span><div><strong>Alumno EduSex</strong><small>Publicado ahora</small></div><span class="post-tag">Comunidad</span></div><p></p><div class="post-actions">♡ Cuida a la comunidad</div>`;
+          post.querySelector('p').textContent = text;
+          if (forumFeed) forumFeed.prepend(post);
+          forumForm.reset();
+          toast('Publicación agregada a esta demostración.');
+        });
+      }
+
+      const fileInput = document.getElementById('fileInput');
+      if (fileInput) {
+        fileInput.addEventListener('change', e => {
+          const list = document.getElementById('fileList');
+          if (!list) return;
+          list.innerHTML = '';
+          [...e.target.files].forEach(file => {
+            const row = document.createElement('div');
+            row.className = 'file-item';
+            const icon = document.createElement('span');
+            icon.className = 'file-type';
+            icon.textContent = file.name.split('.').pop().slice(0, 4).toUpperCase();
+            const info = document.createElement('div');
+            const name = document.createElement('strong');
+            name.textContent = file.name;
+            const meta = document.createElement('small');
+            meta.textContent = `${(file.size / 1024).toFixed(1)} KB · Seleccionado localmente`;
+            info.append(name, meta);
+            row.append(icon, info);
+            list.append(row);
+          });
+          if (!e.target.files.length) list.innerHTML = '<p class="muted">Todavía no has seleccionado archivos.</p>';
+        });
+      }
+
+      const profileForm = document.getElementById('profileForm');
+      if (profileForm) {
+        profileForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const nameInput = document.getElementById('profileNameInput');
+          const emailInput = document.getElementById('profileEmailInput');
+          const name = nameInput ? nameInput.value.trim() || 'Alumno EduSex' : 'Alumno EduSex';
+          const email = emailInput ? emailInput.value.trim() : '';
+
+          const profileName = document.getElementById('profileName');
+          const profileAvatar = document.getElementById('profileAvatar');
+          const miniAvatar = document.querySelector('.avatar-mini');
+          const profileEmail = document.getElementById('profileEmail');
+          const headerUser = document.getElementById('headerUser');
+          const welcomeName = document.getElementById('welcomeName');
+
+          if (profileName) profileName.textContent = name;
+          if (profileAvatar) profileAvatar.textContent = name.charAt(0).toUpperCase();
+          if (miniAvatar) miniAvatar.textContent = name.charAt(0).toUpperCase();
+          if (profileEmail) profileEmail.textContent = email || 'Correo no agregado';
+          if (headerUser) headerUser.textContent = `Hola, ${name.split(' ')[0]}`;
+          if (welcomeName) welcomeName.textContent = ` ${name.split(' ')[0]}`;
+          toast('Perfil actualizado en esta sesión.');
+        });
+      }
+
+      const ADMIN_USER = 'admin', ADMIN_PASS = 'EduSex2026!';
+      const adminForm = document.getElementById('adminForm');
+      if (adminForm) {
+        adminForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const userIn = document.getElementById('adminUser');
+          const passIn = document.getElementById('adminPass');
+          if (userIn && passIn && userIn.value === ADMIN_USER && passIn.value === ADMIN_PASS) {
+            document.getElementById('adminLogin').hidden = true;
+            document.getElementById('adminDashboard').hidden = false;
+            const logoutBtnEl = document.getElementById('logoutBtn');
+            if (logoutBtnEl) logoutBtnEl.hidden = false;
+            toast('Acceso de demostración autorizado.');
+          } else {
+            toast('Usuario o contraseña incorrectos.');
+          }
+        });
+      }
+
+      const adminLogout = document.getElementById('adminLogout');
+      if (adminLogout) {
+        adminLogout.addEventListener('click', () => {
+          document.getElementById('adminDashboard').hidden = true;
+          document.getElementById('adminLogin').hidden = false;
+          document.getElementById('adminForm').reset();
+          toast('Saliste del panel de administración.');
+        });
+      }
+
+      updateNotifications();
+      updateStats();
+    });
+  </script>
+</body>
+</html>
